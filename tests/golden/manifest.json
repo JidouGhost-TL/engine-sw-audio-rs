@@ -1,0 +1,86 @@
+{
+ "description": "Byte-exact libmgba ARM golden fixtures for Engine Software / Bob Koon EIRE v2.0 (engine-sw-audio)",
+ "fixtures": {
+  "v20standard_mono_1to1_ramp.bin": {
+   "size": 64,
+   "sha256": "5c942eb6656b5f678c561c678f74619e1043f0a2514112b6eaf464ff8c725f61"
+  },
+  "v20standard_mono_fractional_clamp.bin": {
+   "size": 32,
+   "sha256": "499c0af1e6a398d1b114068c19892892bf2193b76064eba3297964176a268969"
+  },
+  "v20standard_mono_loop_wrap.bin": {
+   "size": 64,
+   "sha256": "6055ea10fe7034725214e51fbc0c092d88bdd12f9234ce1212f248f995b843f9"
+  },
+  "v20standard_mono_oneshot_tail.bin": {
+   "size": 64,
+   "sha256": "ce70fb548708dc7f0ec172a5d46a6d7b9b1ac4ae3ea9a2385d3f2bd868ec946a"
+  },
+  "v20standard_stereo_1to1_ramp.bin": {
+   "size": 128,
+   "sha256": "f2c9a1a4fe195015fd6d22aec5287f0cb348de048cab8d68235cdcdfb4ae26df"
+  },
+  "v20standard_stereo_extrema.bin": {
+   "size": 64,
+   "sha256": "ecb64dcbf163208fe205ac26f0c41102d0d604d4b688a6f58b0791855ee5b27d"
+  },
+  "v20standard_stereo_fractional.bin": {
+   "size": 128,
+   "sha256": "499e3045eca1ab60a822dc7fbc933ef59e06067bf24f443d60bcae59b8746d77"
+  },
+  "v20standard_stereo_loop_wrap.bin": {
+   "size": 128,
+   "sha256": "f54051209027f72dd0204bac7c067bc2a09f5df60c432b981c1f3b01b5cd7e93"
+  },
+  "v20standard_stereo_multi_clamp.bin": {
+   "size": 64,
+   "sha256": "e0205519f6bcde4208fd5e9aece72f518eb4ce5879ca1832a6cb221d534a2d7e"
+  },
+  "v20standard_stereo_oneshot_tail.bin": {
+   "size": 128,
+   "sha256": "04e81b7cceb1e19f620d43a6be2a99f4bc42c91cd8ec6b23a709d9040c709e78"
+  },
+  "v20alt_mono_1to1_ramp.bin": {
+   "size": 64,
+   "sha256": "5c942eb6656b5f678c561c678f74619e1043f0a2514112b6eaf464ff8c725f61"
+  },
+  "v20alt_mono_fractional_clamp.bin": {
+   "size": 32,
+   "sha256": "499c0af1e6a398d1b114068c19892892bf2193b76064eba3297964176a268969"
+  },
+  "v20alt_mono_loop_wrap.bin": {
+   "size": 64,
+   "sha256": "6055ea10fe7034725214e51fbc0c092d88bdd12f9234ce1212f248f995b843f9"
+  },
+  "v20alt_mono_oneshot_tail.bin": {
+   "size": 64,
+   "sha256": "ce70fb548708dc7f0ec172a5d46a6d7b9b1ac4ae3ea9a2385d3f2bd868ec946a"
+  },
+  "v20alt_stereo_1to1_ramp.bin": {
+   "size": 128,
+   "sha256": "f2c9a1a4fe195015fd6d22aec5287f0cb348de048cab8d68235cdcdfb4ae26df"
+  },
+  "v20alt_stereo_extrema.bin": {
+   "size": 64,
+   "sha256": "ecb64dcbf163208fe205ac26f0c41102d0d604d4b688a6f58b0791855ee5b27d"
+  },
+  "v20alt_stereo_fractional.bin": {
+   "size": 128,
+   "sha256": "499e3045eca1ab60a822dc7fbc933ef59e06067bf24f443d60bcae59b8746d77"
+  },
+  "v20alt_stereo_loop_wrap.bin": {
+   "size": 128,
+   "sha256": "f54051209027f72dd0204bac7c067bc2a09f5df60c432b981c1f3b01b5cd7e93"
+  },
+  "v20alt_stereo_multi_clamp.bin": {
+   "size": 64,
+   "sha256": "e0205519f6bcde4208fd5e9aece72f518eb4ce5879ca1832a6cb221d534a2d7e"
+  },
+  "v20alt_stereo_oneshot_tail.bin": {
+   "size": 128,
+   "sha256": "04e81b7cceb1e19f620d43a6be2a99f4bc42c91cd8ec6b23a709d9040c709e78"
+  }
+ },
+ "total_bytes": 1728
+}
