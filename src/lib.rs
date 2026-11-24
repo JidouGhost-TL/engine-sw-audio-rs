@@ -22,6 +22,27 @@
 //!     fallback, and equal-power stereo panning.
 //! - **Golden tested**: 1,728 / 1,728 bytes verified strictly byte-for-byte
 //!   against headless `libmgba` ARM execution across both revisions.
+//!
+//! ## Quickstart
+//! ```rust
+//! use engine_sw_audio::{AccuracySynth, EngineSwLoopMode, EngineSwVoice};
+//!
+//! let pcm: &[i8] = &[0, 32, 64, 96, 127, 96, 64, 32];
+//! let mut voice = EngineSwVoice::with_raw_params(
+//!     0x0001_0000, // 1:1 pitch (Q16.16)
+//!     256,         // vol_left
+//!     256,         // vol_right
+//!     EngineSwLoopMode::Forward,
+//!     8,           // loop_length
+//! );
+//! let mut acc_l = [0i32; 64];
+//! let mut acc_r = [0i32; 64];
+//! AccuracySynth::mix_voice_stereo(pcm, &mut voice, &mut acc_l, &mut acc_r);
+//! let mut out_l = [0i8; 64];
+//! let mut out_r = [0i8; 64];
+//! AccuracySynth::clamp_stereo(&acc_l, &acc_r, &mut out_l, &mut out_r);
+//! assert!(out_l.iter().any(|&s| s != 0));
+//! ```
 
 #![cfg_attr(not(feature = "std"), no_std)]
 #![deny(unsafe_code)]

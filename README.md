@@ -64,7 +64,23 @@ Every mixing path in `AccuracySynth` is verified byte-for-byte against real ARM 
 
 1. The unmodified retail ARM stereo/mono mixer is extracted from a representative ROM of each revision (for verification only; no retail code or copyrighted audio is committed).
 2. A clean-room stub ROM copies that mixer to IWRAM, builds the same clamp LUT the retail driver generates at runtime, and feeds it synthetic deterministic waveforms (ramps, fractional resampling, loop wrap, one-shot termination with its last-sample-repeat quirk, multi-voice saturation, and `-128/+127` extrema).
-3. The exact DMA output bytes are captured into `tests/golden/*.bin` fixtures (1,728 bytes total across both revisions) and asserted with strict `assert_eq!` in `tests/golden_tests.rs`.
+3. The exact DMA output bytes are captured into `tests/golden/*.bin` fixtures (20 golden files, 1,728 bytes total across both revisions) and asserted with strict `assert_eq!` in `tests/golden_tests.rs`.
+
+---
+
+## Benchmarks
+
+```sh
+cargo bench --bench bench_audio
+```
+
+| Benchmark | Throughput |
+|---|---:|
+| `AccuracySynth::mix_voice_stereo` (1:1, 1,024f) | ~3.18 GSamples/s |
+| `AccuracySynth::mix_voice_stereo` (resampled, 1,024f) | ~1.43 GSamples/s |
+| `AccuracySynth::mix_voice_mono` (1:1, 1,024f) | ~5.61 GSamples/s |
+| `AccuracySynth::clamp_stereo` (1,024f) | ~7.85 GSamples/s |
+| `StudioSynth::render_voice_f32` (48 kHz Lanczos-3, 1,024f) | ~417 MSamples/s |
 
 ---
 
