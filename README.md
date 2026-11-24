@@ -17,7 +17,7 @@ The **EIRE** engine (`Evolving Interactive Rudimentary Engine - Version 2.0; Wri
 - **`#![no_std]` Compatible**: Ready for embedded targets and WASM runtimes (`alloc` optional).
 - **Dual Synthesis Engines**:
   - **`AccuracySynth`**: Bit-exact emulation of EIRE's ARM stereo/mono mixer — signed 8-bit PCM (`ldrsb`), 16-bit fractional phase (`strh`), handler-chain loop/one-shot semantics, and the runtime clamp LUT (`clamp((acc >> 6) >> 1)`).
-  - **`StudioSynth`**: Renders at 48,000 Hz, 32-bit floating-point precision with a compile-time Lanczos-3 polyphase LUT (256 phases), a general Lanczos-`a` fallback, and equal-power stereo panning.
+  - **`StudioSynth`**: Renders at 48,000 Hz, 32-bit floating-point precision with a compile-time L1-resident padded Lanczos-3 polyphase LUT (256 phases, 64-byte aligned), Q32.32 interior-run stepping, a general Lanczos-`a` fallback, and equal-power stereo panning.
 - **Byte-Exact mGBA ARM Golden Tested**: 1,728 / 1,728 output bytes verified strictly byte-for-byte (`assert_eq!`, 0 tolerance) across both distinct EIRE revisions discovered in the 3,377-ROM GBA corpus.
 
 ---

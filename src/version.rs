@@ -41,6 +41,7 @@ const STEREO_MIXER_SIGNATURE: [u8; 16] = [
 ];
 
 /// Thumb calculator signature for [`EngineSwVersion::V20Standard`].
+#[cfg(test)]
 const CALC_STANDARD_SIGNATURE: [u8; 8] = [0x70, 0xb5, 0x03, 0x1c, 0x9e, 0x88, 0x08, 0x20];
 
 /// Thumb calculator signature for [`EngineSwVersion::V20AltRegisters`].
@@ -100,10 +101,6 @@ impl EngineSwVersion {
         if contains(data, &CALC_ALT_SIGNATURE) {
             return Some(Self::V20AltRegisters);
         }
-        // The standard calculator signature confirms V20Standard; its
-        // absence still defaults to V20Standard because the ARM mixer
-        // (already matched) is identical in both revisions.
-        let _standard_confirmed = contains(data, &CALC_STANDARD_SIGNATURE);
         Some(Self::V20Standard)
     }
 

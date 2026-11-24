@@ -153,13 +153,19 @@ impl EngineSwSample {
         let payload = &blob[ENGINE_SW_HEADER_SIZE..];
         let pcm_len = (hdr.length as usize).min(payload.len());
         let pcm_i8: Vec<i8> = payload[..pcm_len].iter().map(|&b| b as i8).collect();
+        let loop_length = hdr.loop_length.min(pcm_len as u32);
+        let loop_mode = if loop_length > 0 {
+            EngineSwLoopMode::Forward
+        } else {
+            EngineSwLoopMode::None
+        };
         Ok(Self {
             id,
             base_freq: 0,
             vol_default: hdr.vol_default,
             pan_default: hdr.pan_default,
-            loop_mode: hdr.loop_mode(),
-            loop_length: hdr.loop_length,
+            loop_mode,
+            loop_length,
             pcm_i8,
         })
     }

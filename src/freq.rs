@@ -79,19 +79,21 @@ pub const fn clamp_pan(pan: i32) -> i32 {
 #[inline]
 #[must_use]
 pub const fn stereo_volumes(vol: i32, env_vol: i32, pan: i8, master: Option<i32>) -> (i32, i32) {
-    let p = clamp_pan(pan as i32);
+    let p = clamp_pan(pan as i32) as i64;
     let left_scale = 64 - p;
     let right_scale = 64 + p;
+    let v = vol as i64;
+    let e = env_vol as i64;
     match master {
         Some(m) => {
-            let scaled = m >> 4;
-            let left = (left_scale * vol * env_vol * scaled) >> 24;
-            let right = (right_scale * vol * env_vol * scaled) >> 24;
+            let scaled = (m >> 4) as i64;
+            let left = ((left_scale * v * e * scaled) >> 24) as i32;
+            let right = ((right_scale * v * e * scaled) >> 24) as i32;
             (left, right)
         }
         None => {
-            let left = (left_scale * vol * env_vol) >> 12;
-            let right = (right_scale * vol * env_vol) >> 12;
+            let left = ((left_scale * v * e) >> 12) as i32;
+            let right = ((right_scale * v * e) >> 12) as i32;
             (left, right)
         }
     }
@@ -104,9 +106,11 @@ pub const fn stereo_volumes(vol: i32, env_vol: i32, pan: i8, master: Option<i32>
 #[inline]
 #[must_use]
 pub const fn mono_volume(vol: i32, env_vol: i32, master: Option<i32>) -> i32 {
+    let v = vol as i64;
+    let e = env_vol as i64;
     match master {
-        Some(m) => (vol * env_vol * m) >> 22,
-        None => (vol * env_vol) >> 6,
+        Some(m) => ((v * e * (m as i64)) >> 22) as i32,
+        None => ((v * e) >> 6) as i32,
     }
 }
 
