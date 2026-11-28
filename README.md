@@ -4,6 +4,7 @@
 
 [![License](https://img.shields.io/badge/license-MIT%2FApache--2.0-blue.svg)](#license)
 [![no_std](https://img.shields.io/badge/no__std-compatible-success.svg)](#features)
+[![MSRV](https://img.shields.io/badge/MSRV-1.81%2B-informational.svg)](#features)
 
 > **Looking for a ready-to-use CLI?** You can scan GBA ROMs, extract WAV samples, and compile SoundFont 2.04 (.sf2) banks directly from the command line using our **[gbakit](https://github.com/JidouGhost-TL/gbakit)** toolkit (`gbakit audio scan`, `gbakit audio export`, `gbakit audio soundfont`).
 
@@ -77,11 +78,15 @@ cargo bench --bench bench_audio
 
 | Benchmark | Throughput |
 |---|---:|
-| `AccuracySynth::mix_voice_stereo` (1:1, 1,024f) | ~3.18 GSamples/s |
-| `AccuracySynth::mix_voice_stereo` (resampled, 1,024f) | ~1.43 GSamples/s |
-| `AccuracySynth::mix_voice_mono` (1:1, 1,024f) | ~5.61 GSamples/s |
-| `AccuracySynth::clamp_stereo` (1,024f) | ~7.85 GSamples/s |
-| `StudioSynth::render_voice_f32` (48 kHz Lanczos-3, 1,024f) | ~417 MSamples/s |
+| `AccuracySynth::mix_voice_stereo` (1:1, 1,024f) | ~3.27 GSamples/s |
+| `AccuracySynth::mix_voice_stereo` (resampled, 1,024f) | ~1.72 GSamples/s |
+| `AccuracySynth::mix_voice_mono` (1:1, 1,024f) | ~6.06 GSamples/s |
+| `AccuracySynth::clamp_stereo` (1,024f) | ~8.78 GSamples/s |
+| `StudioSynth::render_voice_f32` (48 kHz Lanczos-3, 1,024f) | ~470 MSamples/s |
+| `EngineSwVersion::detect_from_bytes` (64 KiB ROM) | ~12.92 GB/s |
+| `EireRom::parse` (64 KiB Mono EIRE ROM) | ~5.74 GB/s |
+| `export_wav` (1,024 samples) | ~25.89 GSamples/s |
+| `build_sf2` (music + SFX bank) | ~4.21 GSamples/s |
 
 ---
 
