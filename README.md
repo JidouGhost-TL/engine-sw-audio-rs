@@ -1,37 +1,38 @@
 # engine-sw-audio
 
-**Zero-dependency, pure Rust parser, software synthesizer, and byte-exact golden-tested emulator for the Engine Software / Bob Koon EIRE v2.0 GBA sound engine (Game Boy Advance).**
+**Zero-dependency, pure Rust parser, tracker row decoder, WAV16/SF2 exporter, software synthesizer, and byte-exact golden-tested emulator for the Engine Software / Bob Koon EIRE GBA sound engine (Stereo v2.0 & Mono DirectSound A).**
 
 [![License](https://img.shields.io/badge/license-MIT%2FApache--2.0-blue.svg)](#license)
 [![no_std](https://img.shields.io/badge/no__std-compatible-success.svg)](#features)
 
 > **Looking for a ready-to-use CLI?** You can scan GBA ROMs, extract WAV samples, and compile SoundFont 2.04 (.sf2) banks directly from the command line using our **[gbakit](https://github.com/JidouGhost-TL/gbakit)** toolkit (`gbakit audio scan`, `gbakit audio export`, `gbakit audio soundfont`).
 
-The **EIRE** engine (`Evolving Interactive Rudimentary Engine - Version 2.0; Written by Bob Koon`) was created by **Bob Koon** at Engine Software. Its ARM software mixer powered *Wade Hixton's Counter Punch* and 64 further GBA titles identified by sweeping the full 3,377-ROM corpus for the ARM mixer signature.
+The **EIRE** engine (`Evolving Interactive Rudimentary Engine - Version 2.0; Written by Bob Koon`) was created by **Bob Koon** at Engine Software and shipped across both Stereo (dual DirectSound FIFO A+B) and Mono DirectSound A (single FIFO A) GBA titles.
 
 ---
 
 ## Features
 
-- **Zero External Dependencies**: Pure Rust with no dependencies in `[dependencies]`, `#![deny(unsafe_code)]`.
+- **Zero External Dependencies**: Pure Rust with no dependencies in `[dependencies]`, `#![forbid(unsafe_code)]`, Rust 1.81 MSRV.
 - **`#![no_std]` Compatible**: Ready for embedded targets and WASM runtimes (`alloc` optional).
+- **Unified Zero-String Binary Detection** (`EngineSwVersion::detect_from_bytes`): 4-byte-aligned `chunks_exact(4)` single-`u32` pre-filtering across Stereo EIRE v2.0 (`V20Standard`, `V20AltRegisters`) and Mono DirectSound A EIRE (`Mono16Ch`, `Mono8Ch`).
+- **ROM Bank & Sequence Parser** (`EireRom`, `decode_row`): Zero-allocation `#![no_std]` parser for `0x21 0x01` XM-derived music banks (124-byte instrument headers, 12-point volume/panning envelopes, deduplicated bitmask-packed row pools, songs, and patterns) and 12-byte contiguous SFX banks.
+- **Hardened WAV16 & SoundFont 2.04 Export** (`alloc`): Single-allocation SIMD-friendly `export_wav` and `build_sf2` with ROM-offset deduplication, `MAX_TOTAL_PCM_BYTES` (32 MiB) cap, and strict checked container arithmetic.
 - **Dual Synthesis Engines**:
   - **`AccuracySynth`**: Bit-exact emulation of EIRE's ARM stereo/mono mixer — signed 8-bit PCM (`ldrsb`), 16-bit fractional phase (`strh`), handler-chain loop/one-shot semantics, and the runtime clamp LUT (`clamp((acc >> 6) >> 1)`).
   - **`StudioSynth`**: Renders at 48,000 Hz, 32-bit floating-point precision with a compile-time L1-resident padded Lanczos-3 polyphase LUT (256 phases, 64-byte aligned), Q32.32 interior-run stepping, a general Lanczos-`a` fallback, and equal-power stereo panning.
-- **Byte-Exact mGBA ARM Golden Tested**: 1,728 / 1,728 output bytes verified strictly byte-for-byte (`assert_eq!`, 0 tolerance) across both distinct EIRE revisions discovered in the 3,377-ROM GBA corpus.
+- **Byte-Exact mGBA ARM Golden Tested**: 1,728 / 1,728 output bytes verified strictly byte-for-byte (`assert_eq!`, 0 tolerance) against headless `libmgba` ARM execution.
 
 ---
 
 ## Supported EIRE Engine Revisions
 
-Auditing all 3,377 GBA ROMs identified exactly 65 ROMs containing the EIRE ARM mixer. The ARM stereo and mono mixers are byte-identical (after masking the IWRAM driver-state literal) across all 65; two Thumb sequencer revisions are distinguished by register allocation in the pitch/volume calculator.
-
-| Revision | Corpus Share | Thumb Calculator | ARM Mixer |
+| Revision | DirectSound Mode | Voice Stride / Chain | Max Channels |
 |---|---|---|---|
-| `EngineSwVersion::V20Standard` | 55 ROMs (e.g. *Wade Hixton's Counter Punch*, *Cartoon Network Block Party*) | `push {r4, r5, r6, lr}`, envelope volume in `r5` | Signed `i8`, phase `strh`, LUT `>> 6` then `>> 1` |
-| `EngineSwVersion::V20AltRegisters` | 10 ROMs (e.g. *Star Wars - Flight of the Falcon*) | `push {r4, r5, r6, r7, lr}`, envelope volume in `r6` | Identical to `V20Standard` |
-
-Only four ROMs carry the textual EIRE banner; the other 61 share the identical normalized ARM mixer without the banner. Several titles historically associated with Engine Software (*Santa Claus Jr.*, *Maya the Bee*, *Bibi Blocksberg*, most *Power Rangers* releases, *Smashing Drive*) instead use Shin'en GAX or Nintendo M4A and are not part of this engine family.
+| `EngineSwVersion::V20Standard` | Stereo (FIFO A + B) | `0x4C` × 3 blocks/voice | 16 |
+| `EngineSwVersion::V20AltRegisters` | Stereo (FIFO A + B, alt Thumb regs) | `0x4C` × 3 blocks/voice | 16 |
+| `EngineSwVersion::Mono16Ch` | Mono DirectSound A (`SOUNDCNT_H = 0x0B0C`) | `0x4C` × 1 block/voice | 16 |
+| `EngineSwVersion::Mono8Ch` | Mono DirectSound A (`SOUNDCNT_H = 0x0B0C`) | `0x4C` × 1 block/voice | 8 (4 music + 4 SFX) |
 
 ---
 

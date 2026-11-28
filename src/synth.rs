@@ -678,9 +678,9 @@ impl StudioSynth {
                 let mut fp = (cur_pos * Q32_SCALE) as u64;
                 if fp >= min_fp && fp < limit_fp {
                     let safe = (((limit_fp - 1 - fp) / step_fp) as usize + 1).min(len - off);
-                    let (dl_chunks, dl_rem) = out_left[off..off + safe].as_chunks_mut::<4>();
-                    let (dr_chunks, dr_rem) = out_right[off..off + safe].as_chunks_mut::<4>();
-                    for (l4, r4) in dl_chunks.iter_mut().zip(dr_chunks.iter_mut()) {
+                    let mut dl_chunks = out_left[off..off + safe].chunks_exact_mut(4);
+                    let mut dr_chunks = out_right[off..off + safe].chunks_exact_mut(4);
+                    for (l4, r4) in dl_chunks.by_ref().zip(dr_chunks.by_ref()) {
                         let mut vals = [0.0f32; 4];
                         for slot in &mut vals {
                             let base = (fp >> 32) as usize;
@@ -702,6 +702,8 @@ impl StudioSynth {
                         r4[2] += vals[2] * gain_r;
                         r4[3] += vals[3] * gain_r;
                     }
+                    let dl_rem = dl_chunks.into_remainder();
+                    let dr_rem = dr_chunks.into_remainder();
                     for (l, r) in dl_rem.iter_mut().zip(dr_rem.iter_mut()) {
                         let base = (fp >> 32) as usize;
                         let phase = ((fp >> 24) & 0xFF) as usize;

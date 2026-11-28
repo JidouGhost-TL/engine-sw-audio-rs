@@ -30,7 +30,7 @@ pub enum EngineSwLoopMode {
 }
 
 /// Parsed prefix of the 124-byte native EIRE instrument header.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct EngineSwSampleHeader {
     /// PCM length in samples.
     pub length: u32,
@@ -88,7 +88,7 @@ impl EngineSwSampleHeader {
 }
 
 /// Borrowed zero-allocation view of an EIRE signed 8-bit PCM sample.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct EngineSwSampleView<'a> {
     /// Sample identifier.
     pub id: u32,
@@ -124,7 +124,7 @@ impl<'a> EngineSwSampleView<'a> {
 
 /// Owned EIRE sample (`alloc` only).
 #[cfg(feature = "alloc")]
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct EngineSwSample {
     /// Sample identifier.
     pub id: u32,

@@ -1,9 +1,9 @@
-//! Error types for Engine Software / Bob Koon EIRE parsing and synthesis.
+//! Error types for Engine Software / Bob Koon EIRE parsing, synthesis, and export.
 
 use core::fmt;
 
-/// Errors returned when parsing EIRE sample headers, modules, or audio streams.
-#[derive(Debug, Clone, PartialEq, Eq)]
+/// Errors returned when detecting, parsing, or exporting EIRE audio assets.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
 #[non_exhaustive]
 pub enum Error {
     /// Input buffer ended before a complete header or payload could be read.
@@ -21,6 +21,18 @@ pub enum Error {
     InvalidSample(u32),
     /// Corrupted or unsupported EIRE stream data.
     CorruptedData(&'static str),
+    /// EIRE driver signature was not found in the ROM.
+    NotDetected,
+    /// Driver was detected, but no valid music or SFX banks were located.
+    NoBanksFound,
+    /// No exportable non-empty samples were present.
+    EmptyBank,
+    /// Sample rate is zero or exceeds the supported maximum (`192_000` Hz).
+    InvalidSampleRate(u32),
+    /// A safety limit (such as maximum sample or aggregate PCM size) was exceeded.
+    LimitExceeded(&'static str),
+    /// Checked container or offset size calculation overflowed.
+    SizeOverflow,
 }
 
 impl fmt::Display for Error {
@@ -39,12 +51,19 @@ impl fmt::Display for Error {
             ),
             Self::InvalidSample(id) => write!(f, "Invalid EIRE sample index {id}"),
             Self::CorruptedData(msg) => write!(f, "Corrupted EIRE data: {msg}"),
+            Self::NotDetected => write!(f, "EIRE driver signature not detected in ROM"),
+            Self::NoBanksFound => {
+                write!(f, "EIRE driver detected, but no valid audio banks found")
+            }
+            Self::EmptyBank => write!(f, "No exportable non-empty samples in EIRE bank"),
+            Self::InvalidSampleRate(rate) => write!(f, "Invalid EIRE sample rate {rate} Hz"),
+            Self::LimitExceeded(msg) => write!(f, "EIRE safety limit exceeded: {msg}"),
+            Self::SizeOverflow => write!(f, "EIRE container size overflow"),
         }
     }
 }
 
-#[cfg(feature = "std")]
-impl std::error::Error for Error {}
+impl core::error::Error for Error {}
 
 /// Convenience result alias for `engine-sw-audio`.
 pub type Result<T> = core::result::Result<T, Error>;

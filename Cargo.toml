@@ -2,8 +2,9 @@
 name = "engine-sw-audio"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.81"
 authors = ["The gbakit Authors"]
-description = "Pure Rust, zero-dependency parser, software synthesizer, and golden-tested emulator for the Engine Software / Bob Koon EIRE v2.0 GBA sound engine (Game Boy Advance)"
+description = "Pure Rust, zero-dependency parser, software synthesizer, and golden-tested emulator for the Engine Software / Bob Koon EIRE GBA sound engine (Stereo v2.0 & Mono DirectSound A)"
 readme = "README.md"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/jidoughost-tl/engine-sw-audio-rs"

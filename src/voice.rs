@@ -25,7 +25,7 @@ pub enum EngineSwHandler {
 }
 
 /// A single EIRE mixer voice.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct EngineSwVoice {
     /// ARM handler dispatch kind for this voice.
     pub handler: EngineSwHandler,
